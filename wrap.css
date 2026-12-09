@@ -1,0 +1,258 @@
+/* Gift Wrap Mode
+ *
+ * Fail closed: from the first paint, product photos and names on order pages
+ * stay hidden until wrap.js marks them open. html.gw-off switches it all off.
+ */
+html:not(.gw-off) .order-card .product-image:not([data-gw="open"]) img,
+html:not(.gw-off) [data-component="itemImage"]:not([data-gw="open"]) img,
+html:not(.gw-off) #promise-card-asin-image-carousel li.a-carousel-card:not([data-gw="open"]) img {
+  visibility: hidden !important;
+}
+
+html:not(.gw-off) .order-card .yohtmlc-product-title:not([data-gw="open"]) > :not(.gw-label),
+html:not(.gw-off) [data-component="itemTitle"]:not([data-gw="open"]) > :not(.gw-label),
+html:not(.gw-off) [data-component="orderedMerchant"]:not([data-gw="open"]) > * {
+  display: none !important;
+}
+
+/* ---------------------------------------------------------------- box */
+
+.gw-host {
+  position: relative !important;
+}
+
+.gw-gift {
+  -webkit-appearance: none;
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font: inherit;
+  line-height: normal;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+}
+
+.gw-gift svg {
+  display: block;
+  width: 92%;
+  height: 92%;
+  max-width: 140px;
+  max-height: 140px;
+  overflow: visible;
+  transition: transform 0.2s ease;
+  pointer-events: none;
+}
+
+.gw-gift:hover svg {
+  transform: rotate(-4deg) scale(1.03);
+}
+
+.gw-gift:focus-visible {
+  outline: 2px solid #007185;
+  outline-offset: 2px;
+}
+
+.gw-gift .gw-lid {
+  transform-box: view-box;
+  transform-origin: 60px 40px;
+}
+
+/* hold progress */
+.gw-progress {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 2px;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(15, 17, 17, 0.1);
+  opacity: 0;
+  transition: opacity 0.15s;
+  pointer-events: none;
+}
+
+.gw-progress > i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: #E0A526;
+}
+
+.gw-gift.gw-holding .gw-progress {
+  opacity: 1;
+}
+
+.gw-gift.gw-holding .gw-progress > i {
+  width: 100%;
+  transition: width var(--gw-hold, 700ms) linear;
+}
+
+.gw-gift.gw-holding svg {
+  animation: gw-shake 0.14s linear infinite;
+}
+
+.gw-gift.gw-nudge svg {
+  animation: gw-nudge 0.5s ease;
+}
+
+/* unwrap: the lid flies off, then the box fades to show the item */
+.gw-gift.gw-opening {
+  pointer-events: none;
+}
+
+.gw-gift.gw-opening svg {
+  animation: none;
+  transform: none;
+}
+
+.gw-gift.gw-opening .gw-lid {
+  transform: translate(16px, -48px) rotate(28deg);
+  opacity: 0;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.35s 0.15s;
+}
+
+.gw-gift.gw-opening .gw-body {
+  opacity: 0;
+  transition: opacity 0.35s 0.3s;
+}
+
+.gw-gift.gw-opening .gw-progress {
+  opacity: 0;
+}
+
+@keyframes gw-shake {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-5deg); }
+  75% { transform: rotate(5deg); }
+}
+
+@keyframes gw-nudge {
+  0%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-6px) rotate(-3deg); }
+  60% { transform: translateY(0) rotate(3deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gw-gift svg,
+  .gw-gift .gw-lid,
+  .gw-gift .gw-body {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* -------------------------------------------------------------- labels */
+
+.gw-label {
+  color: #0F1111;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.gw-label strong {
+  display: block;
+  font-weight: 700;
+}
+
+.gw-label span {
+  display: block;
+  color: #565959;
+  font-size: 12px;
+}
+
+.gw-rewrap {
+  -webkit-appearance: none;
+  appearance: none;
+  display: inline-block;
+  margin: 4px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #007185;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.gw-rewrap:hover {
+  color: #C7511F;
+  text-decoration: underline;
+}
+
+/* -------------------------------------------------------------- notice */
+
+.gw-notice {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 2147483000;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  box-sizing: border-box;
+  max-width: 370px;
+  padding: 14px 40px 14px 14px;
+  border-radius: 10px;
+  background: #fff;
+  color: #0F1111;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.gw-notice svg {
+  flex: none;
+  width: 40px;
+  height: 40px;
+}
+
+.gw-notice strong {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.gw-notice span {
+  display: block;
+  color: #333;
+}
+
+.gw-notice em {
+  display: block;
+  margin-top: 4px;
+  color: #565959;
+  font-size: 12px;
+  font-style: normal;
+}
+
+.gw-notice a {
+  color: #007185;
+}
+
+.gw-notice-close {
+  -webkit-appearance: none;
+  appearance: none;
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  padding: 4px;
+  border: 0;
+  background: none;
+  color: #565959;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}

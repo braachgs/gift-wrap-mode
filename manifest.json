@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "Gift Wrap Mode",
+  "version": "1.0.0",
+  "description": "Wraps holiday orders on Amazon.com order pages in gift boxes. Hold a box to unwrap. Idea by Emma Gagné. Not affiliated with Amazon.",
+  "homepage_url": "https://github.com/braachgs/gift-wrap-mode",
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_title": "Gift Wrap Mode",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.amazon.com/gp/css/order-history*",
+        "https://www.amazon.com/gp/your-account/order-history*",
+        "https://www.amazon.com/your-orders/*",
+        "https://www.amazon.com/gp/your-account/order-details*",
+        "https://www.amazon.com/gp/css/order-details*",
+        "https://www.amazon.com/progress-tracker/*",
+        "https://www.amazon.com/gp/your-account/ship-track*"
+      ],
+      "css": [
+        "wrap.css"
+      ],
+      "js": [
+        "settings.js",
+        "wrap.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

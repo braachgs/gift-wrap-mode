@@ -13,7 +13,7 @@ Not affiliated with Amazon.
 
 ## Install
 
-**From the Chrome Web Store:** link coming once the listing is approved.
+**From the Chrome Web Store (recommended):** [Gift Wrap Mode on the Chrome Web Store](https://chromewebstore.google.com/detail/gift-wrap-mode/jhhhhbeblehnhjfknjjcigjnkoolekgi). One click, and it updates itself.
 
 **From this repository (Developer mode):**
 

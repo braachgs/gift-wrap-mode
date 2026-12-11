@@ -40,6 +40,8 @@ Amazon changes its pages from time to time. If Gift Wrap Mode finds something it
 
 ## Privacy
 
+When you install it, Chrome warns that it can "read and change your data on www.amazon.com." Chrome shows that for any extension that changes how a site looks, and the warning can't be narrowed to just the order pages. Gift Wrap Mode only runs on Amazon.com order pages, and you can read every line of its code here.
+
 Nothing leaves your browser. The extension reads the order pages it runs on only to decide what to cover, and it saves nothing but your settings. See [PRIVACY.md](PRIVACY.md).
 
 ## How it works
